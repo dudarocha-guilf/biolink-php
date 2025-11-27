@@ -1,0 +1,42 @@
+body {
+background-color: plum;
+color: #ffffff;
+font-family: cursive;
+text-align: center;
+}
+.container {
+max-width: 400px;margin: 0 auto;
+padding: 20px;
+}
+.avatar {
+width: 120px;
+border-radius: 50%;
+border: 3px solid purple;
+}
+.btn {
+display: block;
+background-color: purple;
+color: white;
+padding: 15px;
+margin: 10px 0;
+text-decoration: none;
+border-radius: 8px;
+transition: 0.3s;
+font-family: 'Times New Roman', Times, serif;
+}
+.btn:hover {
+background-color: rgb(181, 56, 181);
+transform: scale(1.02);
+}
+/* DESAFIO: Estilize o botão especial */
+.destaque:hover {
+display: block;
+background-color: darkorchid;
+color: white;
+padding: 15px;
+margin: 10px 0;
+text-decoration: none;
+border-radius: 8px;
+transition: 0.3s;
+font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
