@@ -1,56 +1,45 @@
-<?php
-
-// --- DADOS DO PERFIL ---
-$nome = "Maria Eduarda Rocha";
-$bio = "17 anos, vida social péssima, e mal humorada";
-$imagem = "dudacgpt.png"; // Foto
-$links = [
-    "Instagram" => "https://instagram.com/maria.kjka",
-    "WhatsApp" => "https://wa.me/5517996512350",
-    "Meu Jogo Favorito" => "https://www.roblox.com/pt",
-    "Música do Momento" => "https://www.youtube.com/watch?v=O5HQ1sZseKg"
-];
-
-// Escolha aqui qual é o link VIP:
-$linkVIP = "Instagram";
-
-?>
-
 <!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BioLink de <?php echo $nome; ?></title>
-
+    <title>Fale Comigo</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+
     <div class="container">
-        <img src="<?php echo $imagem; ?>" alt="Foto de Perfil" class="avatar">
-        <h1><?php echo $nome; ?></h1>
-        <p><?php echo $bio; ?></p>
+        <h2>📬 Envie sua mensagem</h2>
 
-        <div class="lista-links">
+        <?php 
+        // BUG 1: O formulário envia dados via POST.
+        if (isset($_POST['mensagem_usuario'])) {
 
-            <?php
-                foreach ($links as $texto => $url) {
+            $nome = $_POST['nome_usuario'];
+            $msg = $_POST['mensagem_usuario'];
 
-                    // Se o texto do link atual for igual ao VIP → aplica destaque
-                    if ($texto === $linkVIP) {
-                        $classe_extra = "destaque";
-                    } else {
-                        $classe_extra = "";
-                    }
+            // DESAFIO DE SEGURANÇA
+            if (empty($msg)) { 
+                echo "<p class='erro'>❌ Erro: Você não escreveu nada!</p>";
+            } 
+            else { 
+                echo "<p class='sucesso'>✅ Recebido! <b>$nome</b> disse: $msg</p>";
+            }
+        }
+        ?>
 
-                    echo "<a href='$url' class='btn $classe_extra' target='_blank'>$texto</a>";
-                }
-            ?>
+        <form action="" method="POST">
+            <input type="text" name="nome_usuario" placeholder="Seu Nome..." class="campo-texto">
+            <input type="text" name="mensagem_usuario" placeholder="Sua Mensagem..." class="campo-texto">
+            <button type="submit">🚀 Enviar Agora</button>
+        </form>
 
-        </div>
+        <br>
+
+        <a href="index.php" class="btn-voltar">⬅️ Voltar ao Perfil</a>
     </div>
-</body>
 
+</body>
 </html>

@@ -35,6 +35,10 @@
         <p><?php echo $bio; ?></p>
         <div class="lista-links">
 
+            <div class="area-contato">
+                <a href="contato.php" class="btn-msg">📧 Mandar Mensagem</a
+>           </div>
+
             <?php
 
                 foreach ($links as $texto => $url) {
